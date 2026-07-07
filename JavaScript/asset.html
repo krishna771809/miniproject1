@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KRISHNA FUNDS · Asset Management</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    /* ---------- global reset & fonts ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: #f5f2eb;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---------- background image layer (global) ---------- */
+    .bg-layer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" opacity="0.15"><rect width="1200" height="800" fill="%23f7f1e5"/><circle cx="200" cy="150" r="180" fill="%23e6dccb" /><circle cx="900" cy="500" r="250" fill="%23dacdb8" /><circle cx="500" cy="700" r="140" fill="%23cbbca3" /><circle cx="1050" cy="100" r="120" fill="%23d6c9b4" /><circle cx="70" cy="600" r="100" fill="%23e3d6c2" /></svg>') no-repeat center center / cover;
+      z-index: -2;
+    }
+
+    /* subtle overlay for readability */
+    .bg-layer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 252, 245, 0.6);
+      backdrop-filter: blur(1px);
+      z-index: -1;
+    }
+
+    /* ---------- layout ---------- */
+    .app-wrapper {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem;
+      width: 100%;
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ---------- header / logo (UPDATED) ---------- */
+    .brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      padding: 0.5rem 0 1.5rem 0;
+      border-bottom: 2px solid rgba(189, 157, 112, 0.3);
+      margin-bottom: 2.5rem;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* --- new logo: KF monogram with lotus accent --- */
+    .logo-icon {
+      position: relative;
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(145deg, #b58b5a, #7d5f3a);
+      border-radius: 30% 70% 50% 50% / 30% 30% 70% 70%;
+      box-shadow: 0 8px 18px rgba(80, 50, 20, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #ecdcc8;
+      transition: 0.2s;
+    }
+
+    /* inner circle with initials */
+    .logo-icon .monogram {
+      background: #fcf6ec;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.7rem;
+      color: #4f351b;
+      box-shadow: inset 0 -2px 4px rgba(0,0,0,0.05);
+      letter-spacing: -0.5px;
+    }
+
+    /* small lotus petal accent */
+    .logo-icon .lotus-accent {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      font-size: 1rem;
+      color: #ecdcc8;
+      background: #4f351b;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #b58b5a;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .logo-icon .lotus-accent i {
+      font-size: 0.7rem;
+      color: #e8d5b8;
+    }
+
+    .logo-text {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #3d2c1b;
+      text-shadow: 1px 1px 0 rgba(255, 215, 150, 0.3);
+    }
+    .logo-text span {
+      font-weight: 300;
+      color: #7d5f3a;
+    }
+
+    .tagline {
+      font-size: 0.9rem;
+      color: #5c4a31;
+      background: rgba(235, 217, 190, 0.5);
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      backdrop-filter: blur(4px);
+      border: 1px solid #dac29e;
+      letter-spacing: 0.3px;
+    }
+
+    /* ---------- navigation (sync with pages) ---------- */
+    .nav-pages {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.8rem;
+      background: rgba(245, 237, 224, 0.7);
+      backdrop-filter: blur(8px);
+      padding: 0.5rem 1.2rem;
+      border-radius: 60px;
+      border: 1px solid #dccbb4;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    .nav-pages a {
+      text-decoration: none;
+      color: #3d2e1b;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      transition: all 0.2s;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-pages a i {
+      font-size: 0.9rem;
+      color: #947a56;
+    }
+
+    .nav-pages a:hover {
+      background: #b48f62;
+      color: #fef9f0;
+      box-shadow: 0 4px 10px rgba(120, 80, 30, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .nav-pages a.active {
+      background: #7d5f3a;
+      color: #fff7e8;
+      box-shadow: 0 2px 8px rgba(80, 50, 20, 0.3);
+    }
+
+    /* ---------- page sections (multi‑page simulation) ---------- */
+    .page-section {
+      display: none;
+      animation: fadeUp 0.35s ease-out;
+    }
+
+    .page-section.active-page {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------- card grid for assets ---------- */
+    .asset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-top: 1.8rem;
+    }
+
+    .asset-card {
+      background: rgba(250, 245, 235, 0.7);
+      backdrop-filter: blur(10px);
+      padding: 1.8rem 1.5rem 2rem;
+      border-radius: 40px 16px 40px 16px;
+      border: 1px solid rgba(215, 190, 155, 0.6);
+      box-shadow: 0 12px 28px -8px rgba(60, 40, 20, 0.12);
+      transition: 0.25s ease;
+      text-align: center;
+    }
+
+    .asset-card:hover {
+      transform: translateY(-6px);
+      background: rgba(252, 247, 235, 0.8);
+      border-color: #b58b5a;
+      box-shadow: 0 20px 32px -12px rgba(90, 60, 20, 0.25);
+    }
+
+    .asset-card i {
+      font-size: 2.8rem;
+      color: #7d5f3a;
+      background: #ede3d1;
+      padding: 0.8rem;
+      border-radius: 60px;
+      margin-bottom: 1rem;
+      display: inline-block;
+      width: 70px;
+      height: 70px;
+      line-height: 1.2;
+      box-shadow: inset 0 -3px 0 #c7b094;
+    }
+
+    .asset-card h3 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #2f2417;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.3px;
+    }
+
+    .asset-card .sub {
+      color: #7d623f;
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 1px dashed #dac29e;
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .asset-card p {
+      color: #3b3123;
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+
+    /* ---------- page intro (hero) ---------- */
+    .page-hero {
+      background: rgba(235, 220, 198, 0.25);
+      backdrop-filter: blur(4px);
+      padding: 1.5rem 2.2rem;
+      border-radius: 60px 20px 60px 20px;
+      border-left: 6px solid #b58b5a;
+      margin-bottom: 2.2rem;
+      box-shadow: 0 6px 20px rgba(100, 70, 30, 0.06);
+    }
+
+    .page-hero h2 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: #2f1f0e;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .page-hero h2 i {
+      color: #a67c4e;
+      font-size: 2.4rem;
+    }
+
+    .page-hero p {
+      font-size: 1.08rem;
+      color: #3f301e;
+      max-width: 800px;
+      margin-top: 0.2rem;
+      padding-left: 8px;
+    }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 780px) {
+      .app-wrapper { padding: 1rem; }
+      .brand-header { flex-direction: column; align-items: stretch; gap: 0.8rem; }
+      .logo-area { justify-content: center; }
+      .nav-pages { justify-content: center; border-radius: 40px; padding: 0.7rem 1rem; }
+      .nav-pages a { font-size: 0.85rem; padding: 0.3rem 0.7rem; }
+      .page-hero h2 { font-size: 1.7rem; }
+      .asset-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 500px) {
+      .asset-grid { grid-template-columns: 1fr; }
+      .logo-text { font-size: 1.6rem; }
+      .page-hero { padding: 1.2rem; }
+    }
+
+    /* ---------- footer ---------- */
+    .footer-note {
+      margin-top: 3.5rem;
+      padding-top: 1.8rem;
+      border-top: 1px solid rgba(180, 150, 110, 0.3);
+      text-align: center;
+      color: #4f3e28;
+      font-size: 0.9rem;
+      letter-spacing: 0.3px;
+    }
+    .footer-note i {
+      color: #b58b5a;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer"></div>
+
+  <div class="app-wrapper">
+    <!-- header: UPDATED LOGO + navigation -->
+    <header class="brand-header">
+      <div class="logo-area">
+        <!-- new logo design: KF monogram + lotus accent -->
+        <div class="logo-icon">
+          <div class="monogram">KF</div>
+          <div class="lotus-accent"><i class="fas fa-lotus"></i></div>
+        </div>
+        <div class="logo-text">KRISHNA <span>FUNDS</span></div>
+        <span class="tagline"><i class="fas fa-seedling" style="margin-right: 6px;"></i> since 2027</span>
+      </div>
+      <nav class="nav-pages" id="navPages">
+        <a href="#" data-page="home" class="active"><i class="fas fa-home"></i> Home</a>
+        <a href="#" data-page="equity"><i class="fas fa-chart-line"></i> Equity</a>
+        <a href="#" data-page="debt"><i class="fas fa-hand-holding-usd"></i> Debt</a>
+        <a href="#" data-page="hybrid"><i class="fas fa-balance-scale"></i> Hybrid</a>
+        <a href="#" data-page="realestate"><i class="fas fa-building"></i> Real Estate</a>
+        <a href="#" data-page="gold"><i class="fas fa-coins"></i> Gold</a>
+      </nav>
+    </header>
+
+    <!-- ========== PAGE: HOME ========== -->
+    <section id="page-home" class="page-section active-page">
+      <div class="page-hero">
+        <h2><i class="fas fa- lotus"></i> नमस्ते · Welcome to KRISHNA FUNDS</h2>
+        <p>Integrated asset management with a heritage of trust. We curate diversified portfolios across equity, debt, hybrid, real estate, and gold — aligned with your long-term vision.</p>
+      </div>
+      <div class="asset-grid">
+        <div class="asset-card"><i class="fas fa-chart-pie"></i><h3>Equity</h3><div class="sub">growth & wealth</div><p>High-conviction stocks, large/mid/small cap. Long-term capital appreciation with active research.</p></div>
+        <div class="asset-card"><i class="fas fa-piggy-bank"></i><h3>Debt</h3><div class="sub">stability & income</div><p>Government bonds, corporate debt, and fixed-income instruments for steady returns and capital protection.</p></div>
+        <div class="asset-card"><i class="fas fa-layer-group"></i><h3>Hybrid</h3><div class="sub">balanced agility</div><p>Dynamic asset allocation blending equity and debt to navigate market cycles with reduced volatility.</p></div>
+        <div class="asset-card"><i class="fas fa-city"></i><h3>Real Estate</h3><div class="sub">tangible assets</div><p>REITs, commercial & residential property investments offering inflation hedge and rental yields.</p></div>
+        <div class="asset-card"><i class="fas fa-ring"></i><h3>Gold</h3><div class="sub">eternal store</div><p>Physical gold, sovereign gold bonds & digital gold — a timeless asset for portfolio diversification.</p></div>
+      </div>
+    </section>
+
+    <!-- ========== PAGE: EQUITY ========== -->
+    <section id="page-equity" class="page-section">
+      <div class="page-hero">
+        <h2><i class="fas fa-chart-line"></i> Equity · growth engines</h2>
+        <p>KRISHNA FUNDS equity mandates combine fundamental research and macroeconomic insights. We invest in leaders and emerging disruptors across sectors.</p>
+      </div>
+      <div class="asset-grid">
+        <div class="asset-card"><i class="fas fa-arrow-up"></i><h3>Large Cap</h3><div class="sub">bluechip</div><p>Stable giants with consistent performance. Core holding for long-term wealth creation.</p></div>
+        <div class="asset-card"><i class="fas fa-bolt"></i><h3>Mid Cap</h3><div class="sub">next winners</div><p>High-growth companies with proven business models, ready to scale.</p></div>
+        <div class="asset-card"><i class="fas fa-rocket"></i><h3>Small Cap</h3><div class="sub">early birds</div><p>Emerging stories with disruptive potential; higher risk, higher reward.</p></div>
+        <div class="asset-card"><i class="fas fa-globe-asia"></i><h3>Global Equity</h3><div class="sub">international</div><p>Diversified exposure to developed and emerging markets through ETFs and ADRs.</p></div>
+      </div>
+    </section>
+
+    <!-- ========== PAGE: DEBT ========== -->
+    <section id="page-debt" class="page-section">
+      <div class="page-hero">
+        <h2><i class="fas fa-hand-holding-usd"></i> Debt · fixed income</h2>
+        <p>Preserve capital while earning predictable returns. Our debt portfolio spans government securities, corporate bonds, and high-quality money market instruments.</p>
+      </div>
+      <div class="asset-grid">
+        <div class="asset-card"><i class="fas fa-landmark"></i><h3>G-Sec</h3><div class="sub">sovereign</div><p>Government of India bonds with zero default risk, ideal for conservative investors.</p></div>
+        <div class="asset-card"><i class="fas fa-building-columns"></i><h3>Corporate Bonds</h3><div class="sub">AAA / AA rated</div><p>Top-rated corporate debt offering better yields than G-Secs with manageable risk.</p></div>
+        <div class="asset-card"><i class="fas fa-clock"></i><h3>Short Duration</h3><div class="sub">liquid</div><p>Ultra-short & money market funds for liquidity and modest returns.</p></div>
+        <div class="asset-card"><i class="fas fa-percent"></i><h3>Floating Rate</h3><div class="sub">dynamic coupon</div><p>Floating rate bonds that adjust with interest rate cycles.</p></div>
+      </div>
+    </section>
+
+    <!-- ========== PAGE: HYBRID ========== -->
+    <section id="page-hybrid" class="page-section">
+      <div class="page-hero">
+        <h2><i class="fas fa-balance-scale"></i> Hybrid · balanced</h2>
+        <p>Combining equity growth and debt stability, our hybrid portfolios aim for smoother returns with lower drawdowns. Ideal for moderate risk appetite.</p>
+      </div>
+      <div class="asset-grid">
+        <div class="asset-card"><i class="fas fa-arrows-spin"></i><h3>Aggressive</h3><div class="sub">equity 65%+</div><p>Higher equity allocation for growth with a debt cushion.</p></div>
+        <div class="asset-card"><i class="fas fa-scale-balanced"></i><h3>Conservative</h3><div class="sub">debt 70%+</div><p>Income-focused with moderate equity upside.</p></div>
+        <div class="asset-card"><i class="fas fa-arrows-left-right"></i><h3>Dynamic</h3><div class="sub">tactical</div><p>Active asset allocation based on market valuation.</p></div>
+        <div class="asset-card"><i class="fas fa-tree"></i><h3>ESG Hybrid</h3><div class="sub">sustainable</div><p>Invest in companies with strong environmental & governance scores.</p></div>
+      </div>
+    </section>
+
+    <!-- ========== PAGE: REAL ESTATE ========== -->
+    <section id="page-realestate" class="page-section">
+      <div class="page-hero">
+        <h2><i class="fas fa-building"></i> Real Estate · tangible</h2>
+        <p>KRISHNA FUNDS offers real estate exposure through REITs, commercial leasing, and select residential projects — an inflation-resistant asset class.</p>
+      </div>
+      <div class="asset-grid">
+        <div class="asset-card"><i class="fas fa-warehouse"></i><h3>Commercial</h3><div class="sub">office & retail</div><p>Grade A office spaces and retail properties with long-term leases.</p></div>
+        <div class="asset-card"><i class="fas fa-house-chimney"></i><h3>Residential</h3><div class="sub">premium</div><p>Luxury and mid-segment residential projects in key metros.</p></div>
+        <div class="asset-card"><i class="fas fa-store"></i><h3>REITs</h3><div class="sub">liquid realty</div><p>Real Estate Investment Trusts for dividend income and capital appreciation.</p></div>
+        <div class="asset-card"><i class="fas fa-trowel"></i><h3>Development</h3><div class="sub">land & projects</div><p>Strategic land parcels and joint development opportunities.</p></div>
+      </div>
+    </section>
+
+    <!-- ========== PAGE: GOLD ========== -->
+    <section id="page-gold" class="page-section">
+      <div class="page-hero">
+        <h2><i class="fas fa-coins"></i> Gold · eternal wealth</h2>
+        <p>Gold remains a cornerstone of portfolio diversification. We offer physical gold, sovereign gold bonds, and digital gold with transparent storage.</p>
+      </div>
+      <div class="asset-grid">
+        <div class="asset-card"><i class="fas fa-crown"></i><h3>Physical Gold</h3><div class="sub">bars & coins</div><p>24K gold with hallmark certification, stored in secure vaults.</p></div>
+        <div class="asset-card"><i class="fas fa-gem"></i><h3>SGB</h3><div class="sub">sovereign bonds</div><p>Government-backed gold bonds with interest and capital gains tax benefits.</p></div>
+        <div class="asset-card"><i class="fas fa-mobile-screen"></i><h3>Digital Gold</h3><div class="sub">fractional</div><p>Buy and sell gold in small denominations with 24/7 liquidity.</p></div>
+        <div class="asset-card"><i class="fas fa-chart-simple"></i><h3>Gold ETF</h3><div class="sub">exchange traded</div><p>Track gold price with low expense ratio and easy tradability.</p></div>
+      </div>
+    </section>
+
+    <!-- footer -->
+    <div class="footer-note">
+      <i class="fas fa-om" style="margin-right: 8px;"></i> KRISHNA FUNDS · asset management with wisdom · <i class="fas fa-circle" style="font-size: 0.4rem; vertical-align: middle; margin: 0 8px;"></i> 2026
+    </div>
+  </div>
+
+  <!-- JavaScript: page switching + sync with nav -->
+  <script>
+    (function() {
+      const navLinks = document.querySelectorAll('#navPages a');
+      const pages = {
+        home: document.getElementById('page-home'),
+        equity: document.getElementById('page-equity'),
+        debt: document.getElementById('page-debt'),
+        hybrid: document.getElementById('page-hybrid'),
+        realestate: document.getElementById('page-realestate'),
+        gold: document.getElementById('page-gold')
+      };
+
+      function switchPage(pageId) {
+        Object.values(pages).forEach(el => el.classList.remove('active-page'));
+        if (pages[pageId]) pages[pageId].classList.add('active-page');
+
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.dataset.page === pageId) {
+            link.classList.add('active');
+          }
+        });
+
+        if (pageId === 'home') {
+          history.pushState(null, '', '#');
+        } else {
+          history.pushState(null, '', '#' + pageId);
+        }
+      }
+
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const page = this.dataset.page;
+          if (page) switchPage(page);
+        });
+      });
+
+      window.addEventListener('hashchange', function() {
+        const hash = window.location.hash.replace('#', '');
+        if (hash && pages[hash]) {
+          switchPage(hash);
+        } else {
+          switchPage('home');
+        }
+      });
+
+      const initHash = window.location.hash.replace('#', '');
+      if (initHash && pages[initHash]) {
+        switchPage(initHash);
+      } else {
+        switchPage('home');
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Card Design</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background:#f5f5f5;
+}
+
+.card{
+    width:350px;
+    background:#dff6f8;
+    padding:15px;
+    border-radius:25px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.image-box{
+    width:100%;
+    height:350px;
+    background:linear-gradient(to bottom,#7fe8ff,#59c7ff);
+    border-radius:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.image-box img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.content{
+    margin-top:15px;
+}
+
+.content h2{
+    font-size:24px;
+    margin-bottom:10px;
+}
+
+.content p{
+    font-size:16px;
+    line-height:1.5;
+    color:#333;
+    margin-bottom:20px;
+}
+
+.btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:20px;
+    background:#777;
+    color:#fff;
+    font-size:28px;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#555;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+    <div class="image-box">
+        <img src="wolf.pookie.webp" alt="Image">
+    </div>
+
+    <div class="content">
+        <h2>lorem ipsum dolor sit amet</h2>
+
+        <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit.
+            Itaque suscipit laudantium, minima, nisi maiores molestiae
+            perspiciatis explicabo sequi cum architecto, nesciunt nemo
+            ad facere repudiandae quidem cum possimus cupiditate eveniet.
+        </p>
+
+        <button class="btn">Good Luck!!</button>
+    </div>
+</div>
+
+</body>
+</html>

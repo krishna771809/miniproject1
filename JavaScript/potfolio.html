@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krishna Water Funds · Asset Management</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: #f4f7fc;
+      color: #1e2b3c;
+      line-height: 1.5;
+    }
+
+    /* ---------- container ---------- */
+    .app-wrapper {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 24px 40px;
+    }
+
+    /* ---------- header / logo area ---------- */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 24px 0 16px;
+      border-bottom: 2px solid rgba(0, 80, 120, 0.15);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    /* ----- LOGO : abstract water + krishna motif ----- */
+    .logo-mark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(145deg, #0b4b6b, #1a6f94);
+      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      box-shadow: 0 8px 18px rgba(0, 60, 100, 0.25), inset 0 -3px 6px rgba(0,0,0,0.2);
+      position: relative;
+      transition: all 0.2s;
+    }
+
+    .logo-mark i {
+      font-size: 32px;
+      color: #e7f0f9;
+      filter: drop-shadow(0 2px 4px rgba(0,20,30,0.4));
+    }
+
+    /* subtle wave overlay inside logo */
+    .logo-mark::after {
+      content: "~";
+      position: absolute;
+      bottom: 2px;
+      right: 6px;
+      font-size: 20px;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.3);
+      transform: rotate(10deg);
+      font-family: serif;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .logo-text .fund-name {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #0b405a;
+    }
+
+    .logo-text .fund-name span {
+      color: #1d7a9e;
+      font-weight: 300;
+    }
+
+    .logo-text .tagline {
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #3d6a84;
+      margin-top: 2px;
+      opacity: 0.8;
+    }
+
+    /* ---------- navigation ---------- */
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #1d4a63;
+      font-size: 1rem;
+      transition: 0.2s;
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover {
+      color: #0b6b8f;
+      border-bottom-color: #1f8bb8;
+    }
+
+    .nav-links .btn-outline {
+      background: transparent;
+      border: 1.5px solid #1f7a9e;
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #1a5f7a;
+      transition: 0.2s;
+    }
+
+    .nav-links .btn-outline:hover {
+      background: #1f7a9e;
+      color: white;
+      border-color: #1f7a9e;
+    }
+
+    /* ---------- hero / dashboard cards ---------- */
+    .hero-section {
+      margin: 40px 0 32px;
+    }
+
+    .hero-title {
+      font-size: 2.6rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #082a3b;
+    }
+
+    .hero-title i {
+      color: #1d7a9e;
+      margin-right: 8px;
+    }
+
+    .hero-sub {
+      color: #2b5773;
+      font-size: 1.15rem;
+      max-width: 600px;
+      margin-top: 6px;
+      font-weight: 400;
+    }
+
+    /* asset grid */
+    .asset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 24px;
+      margin: 36px 0 28px;
+    }
+
+    .asset-card {
+      background: white;
+      border-radius: 28px;
+      padding: 22px 18px 18px;
+      box-shadow: 0 10px 24px -8px rgba(0, 40, 60, 0.08);
+      transition: 0.25s ease;
+      border: 1px solid rgba(0, 80, 120, 0.04);
+      backdrop-filter: blur(2px);
+    }
+
+    .asset-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 32px -12px rgba(0, 70, 110, 0.18);
+      border-color: rgba(26, 111, 148, 0.2);
+    }
+
+    .asset-card .card-icon {
+      font-size: 2rem;
+      color: #1a6f94;
+      background: #e2eff7;
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      margin-bottom: 14px;
+    }
+
+    .asset-card h3 {
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: #0b3b52;
+      letter-spacing: -0.3px;
+    }
+
+    .asset-card .value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #0f4b66;
+      margin: 8px 0 4px;
+    }
+
+    .asset-card .change {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 40px;
+      background: #e2f3e6;
+      color: #1e7b4a;
+    }
+
+    .asset-card .change.negative {
+      background: #ffe6e6;
+      color: #b13e3e;
+    }
+
+    .asset-card .meta {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: #3e6f89;
+      border-top: 1px solid #eaf1f7;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* ---------- fund performance table ---------- */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 44px 0 20px;
+      font-weight: 600;
+      font-size: 1.6rem;
+      color: #123c51;
+    }
+
+    .section-title i {
+      color: #1b7a9e;
+    }
+
+    .table-wrap {
+      background: white;
+      border-radius: 30px;
+      padding: 8px 8px 8px 20px;
+      box-shadow: 0 8px 26px rgba(0, 40, 70, 0.06);
+      overflow-x: auto;
+      border: 1px solid #eef5fa;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      white-space: nowrap;
+    }
+
+    th {
+      text-align: left;
+      padding: 18px 12px 14px 0;
+      font-weight: 600;
+      color: #1b4d66;
+      border-bottom: 1px solid #dde9f2;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      padding: 16px 12px 16px 0;
+      border-bottom: 1px solid #ecf3f9;
+      color: #133b4f;
+      font-weight: 500;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .fund-name-cell {
+      font-weight: 600;
+      color: #0b3e55;
+    }
+
+    .fund-name-cell i {
+      margin-right: 10px;
+      color: #2a7f9e;
+      width: 18px;
+    }
+
+    .badge {
+      background: #d9eaf3;
+      padding: 4px 14px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #135e7a;
+    }
+
+    .badge.green {
+      background: #daf0e2;
+      color: #1e7548;
+    }
+
+    .badge.orange {
+      background: #fef0d9;
+      color: #a8691a;
+    }
+
+    .btn-small {
+      background: transparent;
+      border: 1px solid #b6d2e3;
+      padding: 4px 14px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #1d5f7a;
+      transition: 0.15s;
+      cursor: default;
+    }
+
+    .btn-small i {
+      margin-right: 4px;
+    }
+
+    .btn-small:hover {
+      background: #e2eef9;
+    }
+
+    /* ---------- footer ---------- */
+    .footer {
+      margin-top: 60px;
+      padding: 24px 0 12px;
+      border-top: 1px solid #d3e3ee;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      color: #2b5c78;
+    }
+
+    .footer i {
+      color: #1d7a9e;
+      margin: 0 4px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: #1f5f7a;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a:hover {
+      color: #0b4f6b;
+      text-decoration: underline;
+    }
+
+    /* responsiveness */
+    @media (max-width: 700px) {
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .nav-links {
+        gap: 16px;
+      }
+      .hero-title {
+        font-size: 2rem;
+      }
+      .logo-text .fund-name {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app-wrapper">
+
+  <!-- ========== HEADER with logo ========== -->
+  <header class="header">
+    <a href="#" class="brand" aria-label="Krishna Water Funds home">
+      <!-- LOGO : water + krishna abstract -->
+      <div class="logo-mark">
+        <i class="fas fa-water"></i>
+        <!-- subtle flute/peacock feather hint -->
+        <i class="fas fa-feather-alt" style="position:absolute; left:8px; top:6px; font-size:14px; opacity:0.3; transform:rotate(-20deg);"></i>
+      </div>
+      <div class="logo-text">
+        <span class="fund-name">KRISHNA <span>WATER</span> FUNDS</span>
+        <span class="tagline"><i class="fas fa-droplet" style="margin-right:4px;"></i> asset management · liquidity</span>
+      </div>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#">Dashboard</a>
+      <a href="#">Portfolio</a>
+      <a href="#">Research</a>
+      <a href="#" class="btn-outline"><i class="fas fa-user-circle"></i>  Sign in</a>
+    </nav>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <div class="hero-section">
+    <h1 class="hero-title">
+      <i class="fas fa-chart-pie"></i> Portfolio overview
+    </h1>
+    <p class="hero-sub">
+      <i class="fas fa-arrow-right" style="color:#1d7a9e; margin-right:6px;"></i>
+      Krishna Water Funds — managing liquid assets with a sustainable vision.
+    </p>
+  </div>
+
+  <!-- ========== ASSET CARDS (4 key assets) ========== -->
+  <div class="asset-grid">
+    <div class="asset-card">
+      <div class="card-icon"><i class="fas fa-hand-holding-water"></i></div>
+      <h3>Water Equity</h3>
+      <div class="value">$12.4B</div>
+      <span class="change"><i class="fas fa-arrow-up"></i> +2.8%</span>
+      <div class="meta"><span>YTD +9.2%</span> <span><i class="far fa-calendar-alt"></i> 2026</span></div>
+    </div>
+    <div class="asset-card">
+      <div class="card-icon"><i class="fas fa-rainbow"></i></div>
+      <h3>Krishna Bond</h3>
+      <div class="value">$8.7B</div>
+      <span class="change"><i class="fas fa-arrow-up"></i> +1.4%</span>
+      <div class="meta"><span>Yield 4.8%</span> <span>AA+</span></div>
+    </div>
+    <div class="asset-card">
+      <div class="card-icon"><i class="fas fa-oil-can"></i></div>
+      <h3>Commodity</h3>
+      <div class="value">$4.2B</div>
+      <span class="change negative"><i class="fas fa-arrow-down"></i> -0.7%</span>
+      <div class="meta"><span>Energy + water</span> <span>hedge</span></div>
+    </div>
+    <div class="asset-card">
+      <div class="card-icon"><i class="fas fa-coins"></i></div>
+      <h3>Liquid Cash</h3>
+      <div class="value">$3.1B</div>
+      <span class="change"><i class="fas fa-arrow-up"></i> +0.3%</span>
+      <div class="meta"><span>Daily liquidity</span> <span>instant</span></div>
+    </div>
+  </div>
+
+  <!-- ========== TABLE : FUND PERFORMANCE ========== -->
+  <div class="section-title">
+    <i class="fas fa-wave-square"></i> Krishna fund holdings
+    <span style="font-size:0.9rem; font-weight:400; margin-left:10px; color:#256f8a;">
+      <i class="fas fa-dharmachakra"></i>  total AUM $28.4B
+    </span>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Fund / Asset</th>
+          <th>Nav (USD)</th>
+          <th>1Y return</th>
+          <th>Risk</th>
+          <th>Allocation</th>
+          <th style="text-align:right;">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="fund-name-cell"><i class="fas fa-tint"></i> Krishna Water Equity</td>
+          <td>$184.20</td>
+          <td><span style="color:#1d7a4b;">+18.3%</span></td>
+          <td><span class="badge">moderate</span></td>
+          <td>32%</td>
+          <td style="text-align:right;"><span class="btn-small"><i class="fas fa-chart-simple"></i> view</span></td>
+        </tr>
+        <tr>
+          <td class="fund-name-cell"><i class="fas fa-leaf"></i> Krishna Sustainable Bond</td>
+          <td>$102.45</td>
+          <td><span style="color:#1d7a4b;">+6.7%</span></td>
+          <td><span class="badge green">low</span></td>
+          <td>24%</td>
+          <td style="text-align:right;"><span class="btn-small"><i class="fas fa-chart-simple"></i> view</span></td>
+        </tr>
+        <tr>
+          <td class="fund-name-cell"><i class="fas fa-water"></i> Ganga–Krishna Commodity</td>
+          <td>$67.90</td>
+          <td><span style="color:#b16f1a;">+2.1%</span></td>
+          <td><span class="badge orange">high</span></td>
+          <td>18%</td>
+          <td style="text-align:right;"><span class="btn-small"><i class="fas fa-chart-simple"></i> view</span></td>
+        </tr>
+        <tr>
+          <td class="fund-name-cell"><i class="fas fa-building-columns"></i> Krishna Liquid Reserve</td>
+          <td>$1.00</td>
+          <td><span style="color:#1d7a4b;">+5.2%</span></td>
+          <td><span class="badge green">low</span></td>
+          <td>16%</td>
+          <td style="text-align:right;"><span class="btn-small"><i class="fas fa-chart-simple"></i> view</span></td>
+        </tr>
+        <tr>
+          <td class="fund-name-cell"><i class="fas fa-arrows-spin"></i> Krishna Dynamic Hedge</td>
+          <td>$45.30</td>
+          <td><span style="color:#b16f1a;">+9.8%</span></td>
+          <td><span class="badge orange">moderate</span></td>
+          <td>10%</td>
+          <td style="text-align:right;"><span class="btn-small"><i class="fas fa-chart-simple"></i> view</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div>
+      <i class="fas fa-water" style="margin-right:8px;"></i>
+      <strong>Krishna Water Funds</strong> &nbsp;·&nbsp; <i class="far fa-copyright"></i> 2026 · asset management
+    </div>
+    <div class="footer-links">
+      <a href="#"><i class="fas fa-scroll"></i>  disclosures</a>
+      <a href="#"><i class="fas fa-shield-alt"></i>  privacy</a>
+      <a href="#"><i class="fas fa-phone-alt"></i>  contact</a>
+      <a href="#"><i class="fas fa-location-dot"></i>  New Delhi</a>
+    </div>
+  </footer>
+
+  <!-- tiny watermark: logo repetition -->
+  <div style="margin-top:18px; font-size:0.7rem; color:#7da1b5; text-align:center; opacity:0.3; letter-spacing:2px; border-top: 1px solid #d3e3ee40; padding-top:12px;">
+    <i class="fas fa-feather-alt"></i> KRISHNA WATER FUNDS · LIQUID ASSET MANAGEMENT <i class="fas fa-feather-alt"></i>
+  </div>
+</div>
+<!-- end app-wrapper -->
+</body>
+</html>

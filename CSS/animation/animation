@@ -1,0 +1,11 @@
+there r 2 ways to do animation
+1. transform
+2. translate
+
+
+attributes:
+delay
+animation : it the name given to the purticular
+transform
+duration
+timing
